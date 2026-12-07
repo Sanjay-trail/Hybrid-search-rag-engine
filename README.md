@@ -154,16 +154,3 @@ Evaluated across **423 indexed chunks** (including **30 Markdown tables**) from 
 
 ---
 
-## Interview Architecture Rationale
-
-1. **Why Table-Aware Markdown Extraction instead of Naive Fixed-Size Splitting?**
-   - Naive character splitting shreds multi-column SLA, error-code, and financial tables, separating column headers from row values. Extracting tables into GitHub-flavored Markdown (and repeating table headers if an oversized table must split) preserves row-to-column alignment for both embeddings and LLM reasoning.
-2. **Why Hybrid BM25 + Dense + RRF (`k=60`)?**
-   - Dense embeddings (`bge-base-en-v1.5`) capture semantic paraphrases (*"failover time"* -> *"RTO"*), while `BM25Okapi` with code-preserving tokenization guarantees exact lexical hits on opaque identifiers (`ERR-4012`, `FIN-204`, `SEC-01`). RRF (`1 / (60 + rank)`) fuses incompatible score distributions without brittle min-max normalization.
-3. **Why Two-Stage Retrieval (Top-15 RRF -> Top-4 Cross-Encoder Rerank)?**
-   - Bi-encoders compress passages into single vectors and lose fine-grained query-document token interactions. A cross-encoder (`bge-reranker-base`) attends jointly over `(query, chunk)` pairs on only the top 15 candidates—bounding compute while giving calibrated confidence scores (`[0, 1]` after sigmoid) that make pre-generation abstention reliable (`0.83–0.99` on answerable vs. `< 0.03` on unanswerable queries).
-4. **Why Pre-Generation + Post-Generation Guardrails with a Max-1 Retry Loop?**
-   - **Pre-generation gating** saves LLM generation cost and prevents confident hallucinations on out-of-domain or fake-identifier queries (`ERR-9999`).
-   - **Post-generation verification + 1-retry loop** catches subtle numeric/citation drift by expanding context (`top_k = 6`), applying a stricter anti-hallucination prompt, and stripping any remaining unsupported claims rather than silently returning unverified text.
-5. **Latency Budget Tradeoff (CPU vs. Production GPU/ONNX):**
-   - On CPU, scoring 15 cross-encoder pairs adds ~7.6s P50 (`hybrid_rerank`) compared to ~74ms for `hybrid_rrf`. In production, deploying the cross-encoder on GPU or ONNX Runtime FP16—or reducing `RETRIEVAL_CANDIDATES` from 15 to 8—brings `hybrid_rerank` under typical interactive latency budgets while preserving precision.
