@@ -1,0 +1,1 @@
+# Keep sample_docs directory tracked in Git; PDFs are fetched/generated via scripts/prepare_sample_docs.py

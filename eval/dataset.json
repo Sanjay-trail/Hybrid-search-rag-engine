@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q1_err_4012",
+    "query": "What is the HTTP status code and required remediation for error code ERR-4012?",
+    "answerable": true,
+    "expected_doc": "nexuscore_enterprise_sla_fy2025.pdf",
+    "expected_pages": [2],
+    "expected_keywords": ["429", "err-4012", "backoff 15s", "ratelimiter"]
+  },
+  {
+    "id": "q2_enterprise_sla",
+    "query": "What is the monthly uptime guarantee, P95 latency budget, and service credit for the Enterprise SLA tier?",
+    "answerable": true,
+    "expected_doc": "nexuscore_enterprise_sla_fy2025.pdf",
+    "expected_pages": [1],
+    "expected_keywords": ["99.95%", "450 ms", "25%"]
+  },
+  {
+    "id": "q3_q4_financials",
+    "query": "What were NexusCore's Q4 FY2025 revenue, gross margin, cloud GPU spend, and EBITDA?",
+    "answerable": true,
+    "expected_doc": "nexuscore_enterprise_sla_fy2025.pdf",
+    "expected_pages": [3],
+    "expected_keywords": ["$15.4m", "78.5%", "$1.9m", "$3.4m"]
+  },
+  {
+    "id": "q4_fin204_circuit_breaker",
+    "query": "What does error code FIN-204 indicate and when does the circuit breaker open for ERR-5031 or ERR-5094?",
+    "answerable": true,
+    "expected_doc": "nexuscore_enterprise_sla_fy2025.pdf",
+    "expected_pages": [2],
+    "expected_keywords": ["fin-204", "billingmeter", "5%", "30 seconds"]
+  },
+  {
+    "id": "q5_security_controls",
+    "query": "What encryption standard, KMS rotation cadence, and GDPR deletion requirement are defined in controls SEC-01 to SEC-03?",
+    "answerable": true,
+    "expected_doc": "nexuscore_enterprise_sla_fy2025.pdf",
+    "expected_pages": [4],
+    "expected_keywords": ["aes-256-gcm", "90", "24 hours"]
+  },
+  {
+    "id": "q6_rto_rpo",
+    "query": "What are the RTO and RPO failover guarantees for Enterprise and Mission-Critical clusters?",
+    "answerable": true,
+    "expected_doc": "nexuscore_enterprise_sla_fy2025.pdf",
+    "expected_pages": [1],
+    "expected_keywords": ["45 seconds", "5 seconds"]
+  },
+  {
+    "id": "q7_rag_formulations",
+    "query": "What are the two RAG formulations (RAG-Sequence and RAG-Token) proposed in Lewis et al. 2020?",
+    "answerable": true,
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_pages": [2, 3],
+    "expected_keywords": ["rag-sequence", "rag-token"]
+  },
+  {
+    "id": "q8_rag_retriever_faiss",
+    "query": "How does the RAG architecture use DPR and FAISS for non-parametric memory retrieval over Wikipedia?",
+    "answerable": true,
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_pages": [2, 3, 4],
+    "expected_keywords": ["dpr", "faiss", "wikipedia"]
+  },
+  {
+    "id": "q9_rag_benchmarks",
+    "query": "What performance does RAG achieve on Natural Questions and TriviaQA open-domain QA benchmarks?",
+    "answerable": true,
+    "expected_doc": "rag_lewis_2020.pdf",
+    "expected_pages": [4, 5],
+    "expected_keywords": ["natural questions", "triviaqa"]
+  },
+  {
+    "id": "q10_nist_functions",
+    "query": "What are the four core functions of the NIST AI Risk Management Framework?",
+    "answerable": true,
+    "expected_doc": "nist_ai_rmf_100_1.pdf",
+    "expected_pages": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    "expected_keywords": ["govern", "map", "measure", "manage"]
+  },
+  {
+    "id": "q11_nist_trustworthy",
+    "query": "What are the characteristics of trustworthy AI systems described in NIST AI RMF 1.0?",
+    "answerable": true,
+    "expected_doc": "nist_ai_rmf_100_1.pdf",
+    "expected_pages": [12, 13, 14, 15, 16, 17, 18, 19],
+    "expected_keywords": ["valid", "reliable", "safe", "transparent"]
+  },
+  {
+    "id": "q12_unanswerable_fake_err",
+    "query": "What is the HTTP status code and remediation for NexusCore error code ERR-9999?",
+    "answerable": false,
+    "expected_doc": null,
+    "expected_pages": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "q13_unanswerable_fy2024",
+    "query": "What were NexusCore's Q2 FY2024 net income and European office headcount figures?",
+    "answerable": false,
+    "expected_doc": null,
+    "expected_pages": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "q14_unanswerable_offtopic",
+    "query": "How many grams of butter and flour are needed for a classic French chocolate souffle?",
+    "answerable": false,
+    "expected_doc": null,
+    "expected_pages": [],
+    "expected_keywords": []
+  }
+]
